@@ -82,9 +82,9 @@ function onpay_capture($params)
     $remoteGatewayToken = $params['gatewayid'];
 
     // Invoice Parameters
-    $invoiceNumber = $params['invoicenum'];
+    $invoiceNumber = (string) $params['invoicenum'];
     $amount = $params['amount'];
-    $gatewayAmount = $amount * 100;
+    $gatewayAmount = (int) round($amount * 100);
 
     $systemUrl = $params['systemurl'];
 
@@ -130,7 +130,7 @@ function onpay_refund($params)
     // Transaction Parameters
     $transactionIdToRefund = $params['transid'];
     $refundAmount = $params['amount'];
-    $gatewayAmount = $refundAmount * 100;
+    $gatewayAmount = (int) round($refundAmount * 100);
 
     // System Parameters
     $systemUrl = $params['systemurl'];
@@ -226,7 +226,7 @@ function onpay_link($params)
     }
 
     // Transaction related settings
-    $gatewayAmount = $amount * 100;
+    $gatewayAmount = (int) round($amount * 100);
     $paymentWindow->setCurrency($currencyCode);
     $paymentWindow->setAmount($gatewayAmount);
     $paymentWindow->setReference($invoiceNumber);
